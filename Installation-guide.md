@@ -14,7 +14,7 @@ EXPERIMENTAL IMAGES!
 ⚠️ Read this guide completely before proceeding.   
 
 **Note: The bootloader must be unlocked, and [ADB tools](https://developer.android.com/tools/releases/platform-tools)  must be installed   
-and you need extrnal keyboard to setup arch**   
+and you need external keyboard to setup arch**   
 
 ***
 
@@ -59,7 +59,7 @@ open terminal and run.
 sudo apk update && sudo apk add gparted
 ```
 
-## spliting storage
+## splitting storage
 
 after it finishes, open gparted from app drawer 
 
@@ -110,7 +110,11 @@ with password ```root```
    
 ## Setting up arch
 
-after you login run  
+to make the font bigger use  
+
+```
+setfont -d
+```
 
 resize the file system using   
 
@@ -118,8 +122,10 @@ resize the file system using
 resize2fs /dev/disk/by-label/arch_rootfs
 ```  
 
-Network Manager is pre installed
-use ``` nmtui ``` to connect to your wifi
+
+**Network Manager is pre installed
+use ``` nmtui ``` to connect to your wifi**
+
 
 
 ```
@@ -133,14 +139,31 @@ A helper script is in the image and can be used to setup and install gnome
 ~/setup.sh   
 ```
 
-**Note: if you installed kde plasma you need to disable pipewire services**
 
-
-Now reboot and congrats! you have arch linux installed:)
+Now wait until it finish then reboot and congrats! you have arch linux installed:)
 
 ***
 
 ## extra
+
+### fix problems
+
+**if you installed kde plasma or any DE that require pipewire you need to disable pipewire service to make the audio work**   
+
+**if you got an errors while installing gnome like ``` [ERROR] Failed to install gnome or [ERROR] Failed to enable gdm ``` using  ``` setup.sh ``` script try installing it manually using**  
+```
+pacman -S gnome
+```
+wait until it's done then run
+```
+pacman -S gnome-extra gnome-tweaks
+```
+to enable gdm run  
+```
+systemctl enable gdm.service
+systemctl start gdm.service
+```
+
 
 **to add Repository of Arch Linux packages for pipa Add the following code snippet to your ``` /etc/pacman.conf ```**
 
@@ -157,3 +180,5 @@ Server = https://maakiopus.github.io/pipa-alarm/repo/
 **to go from android to arch, you can use [boot control](https://github.com/capntrips/BootControl)**
 
 ***
+
+for support [here](https://t.me/pipa_mainline)
