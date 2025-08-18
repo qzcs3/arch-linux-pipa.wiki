@@ -36,7 +36,7 @@ fastboot flash userdata archroot.img
 # Dualboot installation
 ## what you need: 
 [Brain](https://www.google.com/search?q=brain&oq=brain&gs_lcrp=EgZjaHJvbWUyFAgAEEUYORhDGIMBGLEDGIAEGIoFMgwIARAAGEMYgAQYigUyDAgCEC4YQxiABBiKBTIMCAMQABhDGIAEGIoFMhUIBBAuGEMYxwEYsQMY0QMYgAQYigUyDAgFEAAYQxiABBiKBTIPCAYQABhDGLEDGIAEGIoFMg0IBxAAGIMBGLEDGIAEMg0ICBAAGLEDGIAEGIoFMgcICRAAGIAE0gEIMTc4OGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8)   
-[pmos images](https://github.com/rifux/pipa-pmos-builds/actions/runs/16980214101/artifacts/3770826533)   
+[pmos images](https://github.com/rifux/pipa-pmos-builds/actions/runs/16980214101/artifacts/3770826533) -  sign in to install   
 [Arch images](https://github.com/qzcs3/arch-linux-pipa/releases)  
 
 ## Installing pmos
