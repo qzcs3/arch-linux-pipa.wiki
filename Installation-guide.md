@@ -181,4 +181,6 @@ Server = https://maakiopus.github.io/pipa-alarm/repo/
 
 ***
 
-for support [here](https://t.me/pipa_mainline)
+for support [here](https://t.me/pipa_mainline)   
+[pmos build by rifux](https://github.com/rifux/pipa-pmos-builds) **used in this tutorial**
+
