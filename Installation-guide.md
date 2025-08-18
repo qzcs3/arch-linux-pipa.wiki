@@ -19,24 +19,29 @@ and you need extrnal keyboard to setup arch**
 ***
 
 ## Singleboot Installation
-**[here](https://github.com/BrickTM-mainline/pipa/wiki/Installation-guide)**
+install arch images [here](https://github.com/qzcs3/arch-linux-pipa/releases)
+
+```
+fastboot flash boot_a boot.img   
+fastboot flash boot_b boot.img   
+fastboot erase dtbo_a  
+fastboot erase dtbo_b  
+fastboot flash userdata archroot.img  
+```
+
+[First boot](https://github.com/qzcs3/arch-linux-pipa/wiki/Installation-guide#first-steps-after-installation) 
+
 
 ***
 # Dualboot installation
 ## what you need: 
 [Brain](https://www.google.com/search?q=brain&oq=brain&gs_lcrp=EgZjaHJvbWUyFAgAEEUYORhDGIMBGLEDGIAEGIoFMgwIARAAGEMYgAQYigUyDAgCEC4YQxiABBiKBTIMCAMQABhDGIAEGIoFMhUIBBAuGEMYxwEYsQMY0QMYgAQYigUyDAgFEAAYQxiABBiKBTIPCAYQABhDGLEDGIAEGIoFMg0IBxAAGIMBGLEDGIAEMg0ICBAAGLEDGIAEGIoFMgcICRAAGIAE0gEIMTc4OGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8)   
-[pmos images](https://github.com/pipa-project/postmarketos-builds/actions/runs/15200653629/artifacts/3182146426)   
-[Arch images](https://github.com/qzcs3/arch-linux-pipa/releases/tag/3.0)
+[pmos images](https://github.com/rifux/pipa-pmos-builds/actions/runs/16980214101/artifacts/3770826533)   
+[Arch images](https://github.com/qzcs3/arch-linux-pipa/releases)  
 
 ## Installing pmos
-reboot to bootloader and run
+reboot to fastboot and run  
 
-```
-fastboot set_active b
-fastboot erase dtbo
-```
-### Flash Images 
-temperately install pmos with
 ```
 fastboot flash boot <path to boot-xiaomi-pipa.img>
 fastboot flash super <path to rootfs-xiaomi-pipa-gnome.img>
@@ -85,8 +90,8 @@ fastboot erase dtbo
 Flash Arch
 
 ```
-fastboot flash boot <path to arch_boot_v3_0_0.img>
-fastboot flash linux <path to arch_rootfs.img>
+fastboot flash boot <path to boot.img>
+fastboot flash linux <path to archroot.img>
 ```
 reboot to arch
 ```
@@ -98,37 +103,53 @@ congratulations you have successfully setup dualboot
 
 # First steps after Installation
 
+use a wired keyboard with a otg or the keyboard accessory 
+
 Login as ```root```  
 with password ```root```
    
 ## Setting up arch
 
 after you login run  
+
+resize the file system using   
+
+```
+resize2fs /dev/disk/by-label/arch_rootfs
+```  
+
+Network Manager is pre installed
+use ``` nmtui ``` to connect to your wifi
+
+
 ```
 pacman-key --init
 pacman-key --populate archlinuxarm  
-```
-resize the file system using   
-```
-resize2fs /dev/disk/by-label/arch_rootfs
-```
-then run this to setup the network - user - region etc...
-```
-./setup.sh  
-```
-after it reboots, login again as the root again and run this to setup desktop environment
+```  
+
+A helper script is in the image and can be used to setup and install gnome
 
 ```
-./DesktopSetup.sh
+~/setup.sh   
 ```
+
 **Note: if you installed kde plasma you need to disable pipewire services**
 
-after Desktop Installaition done run
-```
-pacman -S sudo
-```
 
 Now reboot and congrats! you have arch linux installed:)
+
+***
+
+## extra
+
+**to add Repository of Arch Linux packages for pipa Add the following code snippet to your ``` /etc/pacman.conf ```**
+
+```
+[pipa-alarm]  
+SigLevel = Optional   
+Server = https://maakiopus.github.io/pipa-alarm/repo/  
+```
+
 
 ***
 
@@ -136,8 +157,3 @@ Now reboot and congrats! you have arch linux installed:)
 **to go from android to arch, you can use [boot control](https://github.com/capntrips/BootControl)**
 
 ***
-# Credits
-
-Maintained by [rmux](https://github.com/rmuxnet) and [domin746826](https://github.com/domin746826)
-
-BRICK™ Arch Linux project for Xiaomi Pad 6
