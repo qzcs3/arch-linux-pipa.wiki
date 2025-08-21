@@ -16,6 +16,11 @@ systemctl start gdm.service
 
 # audio is not working
 
-**if you installed kde plasma or any DE that require pipewire you need to disable pipewire service to make the audio work** 
+**if you installed kde plasma or any DE that require pipewire you need to disable pipewire service to make the audio work**  
 
-or you can fix pipewire insted by adding these [files](https://github.com/timoxa0/pipa-fedora-support/tree/main/pipa-sound-conf) to ``` /usr/share/wireplumber/wireplumber.conf.d/ ```
+or you can fix pipewire
+```
+sudo pacman -S pipewire pipewire-pulse 
+```  
+reboot  
+after rebooting add the folowing [files](https://github.com/timoxa0/pipa-fedora-support/tree/main/pipa-sound-conf) to ``` /usr/share/wireplumber/wireplumber.conf.d/ ```
