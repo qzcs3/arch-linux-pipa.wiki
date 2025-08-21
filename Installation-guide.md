@@ -146,24 +146,6 @@ Now wait until it finish then reboot and congrats! you have arch linux installed
 
 ## extra
 
-### fix problems
-
-**if you installed kde plasma or any DE that require pipewire you need to disable pipewire service to make the audio work**   
-
-**if you got an errors while installing gnome like ``` [ERROR] Failed to install gnome or [ERROR] Failed to enable gdm ``` using  ``` setup.sh ``` script try installing it manually using**  
-```
-pacman -S gnome
-```
-wait until it's done then run
-```
-pacman -S gnome-extra gnome-tweaks
-```
-to enable gdm run  
-```
-systemctl enable gdm.service
-systemctl start gdm.service
-```
-
 
 **to add Repository of Arch Linux packages for pipa Add the following code snippet to your ``` /etc/pacman.conf ```**
 
