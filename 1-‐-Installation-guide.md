@@ -1,4 +1,4 @@
-# Installation guide 
+![alt](url)# Installation guide 
 
 ***
 ## arch linux on Xiaomi pad 6
@@ -15,7 +15,6 @@ EXPERIMENTAL IMAGES!
 
 **Note: The bootloader must be unlocked, and [ADB tools](https://developer.android.com/tools/releases/platform-tools)  must be installed   
 and you need external keyboard to setup arch**   
-
 ***
 
 ## Singleboot Installation
@@ -63,17 +62,27 @@ sudo apk update && sudo apk add gparted
 
 after it finishes, open gparted from app drawer 
 
-Look for the storage partition, it should be named userdata
+1. Look for the storage partition, it should be named userdata
 
-right click and delete userdata , make sure to only delete it and no other partition
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%201.png)    
 
-it should say something like "free space" or "unallocated"
+2. right click and delete userdata , make sure to only delete it and no other partition   
 
-next , right click on it and create new partition, label and named it as "userdata" with some space subtracted for your linux. (keep it ext4)
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%202.png)   
+it should say something like "free space" or "unallocated"   
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%203.png)   
+
+
+next , right click on it and create new partition   
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%204.png)   
+
+label and named it as "userdata" with some space subtracted for your linux. (keep it ext4)   
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%205.png)
 
 next click on the remaining space, label and name it as "linux" (keep it ext4)
 
 apply changes and verify them by opening and closing gparted   
+
 ## flashing android again   
 finally reboot into fastboot   
 flash the fastboot rom again (flash_all.sh , wipe userdata too, don't lock the bootloader), you can use [Mi Flash Tool](https://xiaomiflashtool.com/download/xiaomi-flash-tool-20220507)   
