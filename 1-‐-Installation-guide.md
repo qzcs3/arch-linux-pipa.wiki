@@ -146,6 +146,7 @@ Now wait until it finish then reboot and congrats! you have arch linux installed
 
 ## extra
 
+[fix problems](https://github.com/qzcs3/arch-linux-pipa/wiki/2-%E2%80%90-Fix-Problems)
 
 **to add Repository of Arch Linux packages for pipa Add the following code snippet to your ``` /etc/pacman.conf ```**
 
