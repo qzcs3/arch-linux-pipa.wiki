@@ -1,4 +1,4 @@
-![alt](url)# Installation guide 
+# Installation guide 
 
 ***
 ## arch linux on Xiaomi pad 6
@@ -60,28 +60,40 @@ sudo apk update && sudo apk add gparted
 
 ## splitting storage
 
-after it finishes, open gparted from app drawer 
-
-1. Look for the storage partition, it should be named userdata
-
+after it finishes, open gparted from app drawer   
+    
+1. Look for the storage partition, it should be named userdata   
+    
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%201.png)    
-
+    
 2. right click and delete userdata , make sure to only delete it and no other partition   
-
+    
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%202.png)   
-it should say something like "free space" or "unallocated"   
+      
+3. it should say something like "free space" or "unallocated"   
+  
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%203.png)   
-
-
-next , right click on it and create new partition   
+  
+4. next , right click on it and create new partition     
+  
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%204.png)   
+  
+5. label and named it as "userdata" (keep it ext4)  
+**Note: you can allocate as much storage as you want for Android userdata partition, but make sure to leave some space for linux**     
+       
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%205.png)   
+   
+6. next right click on the remaining space and create new space   
+   
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%206.png)    
+   
+7. label and name it as "linux" (keep it ext4)
+  
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%207.png)
+   
+8. apply changes and verify them by opening and closing gparted     
 
-label and named it as "userdata" with some space subtracted for your linux. (keep it ext4)   
-![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%205.png)
-
-next click on the remaining space, label and name it as "linux" (keep it ext4)
-
-apply changes and verify them by opening and closing gparted   
+![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/final%20step.png)
 
 ## flashing android again   
 finally reboot into fastboot   
