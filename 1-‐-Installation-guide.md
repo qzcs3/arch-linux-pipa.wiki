@@ -39,8 +39,14 @@ fastboot flash userdata archroot.img
 [Arch images](https://github.com/qzcs3/arch-linux-pipa/releases)  
 
 ## Installing pmos
-reboot to fastboot and run  
+reboot to fastboot and run
 
+```
+fastboot set_active b
+fastboot erase dtbo
+```
+flash pmos images   
+**Note**: "put pmos images in C drive"
 ```
 fastboot flash boot <path to boot-xiaomi-pipa.img>
 fastboot flash super <path to rootfs-xiaomi-pipa-gnome.img>
