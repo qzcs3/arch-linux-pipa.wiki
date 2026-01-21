@@ -84,7 +84,7 @@ after it finishes, open gparted from app drawer
   
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%204.png)   
   
-5. label and named it as "userdata" (keep it ext4)  
+5. label it as "userdata" (keep it ext4)  
 **Note: you can allocate as much storage as you want for Android userdata partition, but make sure to leave some space for linux**     
        
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%205.png)   
@@ -93,7 +93,7 @@ after it finishes, open gparted from app drawer
    
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%206.png)    
    
-7. label and name it as "linux" (keep it ext4)
+7. label it as "linux" (keep it ext4)
   
 ![](https://github.com/qzcs3/arch-linux-pipa/blob/main/steps/step%207.png)
    
